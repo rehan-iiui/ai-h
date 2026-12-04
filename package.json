@@ -6,9 +6,6 @@
   "scripts": {
     "dev": "vercel dev"
   },
-  "dependencies": {
-    "openai": "^4.77.0"
-  },
   "devDependencies": {
     "vercel": "^39.1.2"
   }
