@@ -1,12 +1,5 @@
 {
   "name": "homework-ai",
   "version": "1.0.0",
-  "private": true,
-  "description": "AI Homework Helper",
-  "scripts": {
-    "dev": "vercel dev"
-  },
-  "devDependencies": {
-    "vercel": "^39.1.2"
-  }
-
+  "private": true
+}
