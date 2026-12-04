@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,51 +6,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HomeworkAI — Your AI Study Partner</title>
 <style>
-:root {
-  --bg:#0b0b14;
-  --panel:#141422;
+:root{
+  --bg:#090914;
+  --panel:#131321;
   --panel2:#1b1b2d;
   --text:#f5f4ff;
   --muted:#9998b2;
-  --accent:#9b78ff;
-  --accent2:#5c8dff;
+  --accent:#a477ff;
+  --blue:#638fff;
   --border:rgba(255,255,255,.09);
 }
 *{box-sizing:border-box}
 body{
   margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,Arial,sans-serif;height:100vh;overflow:hidden;
+  font-family:Inter,Arial,sans-serif;height:100vh;overflow:hidden
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
-.app{height:100vh;display:grid;grid-template-columns:250px 1fr 245px}
-.sidebar,.rightbar{background:#11111d;padding:20px;overflow:auto}
+button:disabled{opacity:.5;cursor:not-allowed}
+.app{
+  height:100vh;display:grid;
+  grid-template-columns:250px minmax(0,1fr) 245px
+}
+.sidebar,.rightbar{
+  background:#10101b;padding:20px;overflow:auto
+}
 .sidebar{border-right:1px solid var(--border)}
 .rightbar{border-left:1px solid var(--border)}
-.brand{font-size:21px;font-weight:800;margin-bottom:28px}
+.brand{font-size:22px;font-weight:850;margin-bottom:30px}
 .brand span{color:var(--accent)}
 .section-title{
-  color:var(--muted);font-size:11px;font-weight:700;
-  letter-spacing:1.4px;margin:25px 0 12px;text-transform:uppercase
+  color:var(--muted);font-size:10px;font-weight:800;
+  letter-spacing:1.5px;margin:25px 0 12px;text-transform:uppercase
 }
 select{
-  width:100%;padding:11px;background:var(--panel2);
-  color:white;border:1px solid var(--border);border-radius:10px
+  width:100%;padding:12px;background:var(--panel2);
+  color:white;border:1px solid var(--border);border-radius:11px
 }
+select option{background:#171727}
 .subject{
   display:flex;align-items:center;justify-content:space-between;
   padding:12px;border-radius:10px;margin:5px 0;
   background:transparent;color:#ddd;border:1px solid transparent;
   width:100%;text-align:left
 }
-.subject:hover,.subject.active{background:var(--panel2);border-color:var(--border)}
+.subject:hover,.subject.active{
+  background:var(--panel2);border-color:var(--border)
+}
 .status{font-size:9px;color:var(--muted);font-weight:800}
 .status.live{color:#63e6a3}
-.status.done{color:#a98aff}
+.status.done{color:#b99aff}
 .history-item{
   padding:10px;border-radius:9px;color:var(--muted);
-  font-size:13px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;
-  white-space:nowrap
+  font-size:12px;cursor:pointer;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap
 }
 .history-item:hover{background:var(--panel2);color:white}
 .main{display:flex;flex-direction:column;min-width:0;height:100vh}
@@ -58,19 +68,19 @@ select{
   display:flex;align-items:center;justify-content:space-between
 }
 .topbar h2{font-size:16px;margin:0}
-.online{color:#63e6a3;font-size:12px}
+.online{color:#63e6a3;font-size:11px}
 .chat{
   flex:1;overflow:auto;padding:28px max(25px,8%);
   display:flex;flex-direction:column;gap:18px
 }
 .welcome{margin:auto;text-align:center;max-width:560px}
-.welcome h1{font-size:35px;margin-bottom:10px}
+.welcome h1{font-size:36px;margin-bottom:10px}
 .gradient{
-  background:linear-gradient(100deg,#a77cff,#679bff);
+  background:linear-gradient(100deg,#bd8aff,#679bff);
   -webkit-background-clip:text;background-clip:text;color:transparent
 }
-.welcome p{color:var(--muted);line-height:1.7}
-.message{display:flex;gap:12px;max-width:850px;line-height:1.65}
+.welcome p{color:var(--muted);line-height:1.8}
+.message{display:flex;gap:12px;max-width:850px;line-height:1.7}
 .avatar{
   width:34px;height:34px;flex-shrink:0;border-radius:11px;
   display:grid;place-items:center;background:var(--panel2)
@@ -78,13 +88,19 @@ select{
 .message-content{
   background:var(--panel);border:1px solid var(--border);
   border-radius:14px;padding:13px 16px;white-space:pre-wrap;
-  overflow-wrap:anywhere
+  overflow-wrap:anywhere;font-size:14px
 }
 .message.user{align-self:flex-end;flex-direction:row-reverse}
 .message.user .message-content{background:#292044}
+.message-tools{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.mini-btn{
+  background:var(--panel2);color:#ddd;border:1px solid var(--border);
+  border-radius:8px;padding:7px 10px;font-size:11px
+}
+.audio-player{display:block;width:100%;margin-top:12px}
 .composer-wrap{padding:15px max(20px,8%) 22px}
 .composer{
-  display:flex;gap:10px;padding:10px;border-radius:17px;
+  display:flex;gap:9px;padding:10px;border-radius:17px;
   background:linear-gradient(120deg,rgba(155,120,255,.25),rgba(92,141,255,.2));
   border:1px solid rgba(170,145,255,.3)
 }
@@ -110,7 +126,7 @@ select{
 .timer-label{text-align:center;color:var(--muted);font-size:12px}
 .progress{height:6px;background:#29283b;border-radius:9px;overflow:hidden;margin:15px 0}
 .progress div{height:100%;background:linear-gradient(90deg,#a477ff,#608eff);width:0%}
-.small{font-size:12px;color:var(--muted);line-height:1.6}
+.small{font-size:12px;color:var(--muted);line-height:1.7}
 .primary{
   width:100%;padding:11px;border:0;border-radius:10px;
   color:white;background:linear-gradient(110deg,#a477ff,#608eff);
@@ -124,12 +140,13 @@ select{
   display:none;background:#193328;color:#8af0b5;padding:12px;
   border-radius:10px;margin-bottom:12px;font-size:13px
 }
-@media(max-width:900px){
- .app{grid-template-columns:205px 1fr}
+#typing{color:var(--muted);font-size:12px;display:none}
+@media(max-width:950px){
+ .app{grid-template-columns:210px minmax(0,1fr)}
  .rightbar{display:none}
 }
 @media(max-width:600px){
- body{overflow:auto}
+ body{overflow:hidden}
  .app{height:100dvh;grid-template-columns:1fr}
  .sidebar{display:none}
  .main{height:100dvh}
@@ -137,24 +154,34 @@ select{
  .composer-wrap{padding:10px}
  .welcome h1{font-size:27px}
  .topbar{padding:14px}
+ .composer{gap:5px}
+ .action{padding:9px}
 }
 </style>
 </head>
 <body>
+
 <div class="app">
 
+<!-- LEFT SIDEBAR -->
 <aside class="sidebar">
   <div class="brand">✦ Homework<span>AI</span></div>
 
   <div class="section-title">Your class</div>
   <select id="classSelect">
     <option value="">Select your class</option>
-    <option>Class 1</option><option>Class 2</option>
-    <option>Class 3</option><option>Class 4</option>
-    <option>Class 5</option><option>Class 6</option>
-    <option>Class 7</option><option>Class 8</option>
-    <option>Class 9</option><option>Class 10</option>
-    <option>Class 11</option><option>Class 12</option>
+    <option>Class 1</option>
+    <option>Class 2</option>
+    <option>Class 3</option>
+    <option>Class 4</option>
+    <option>Class 5</option>
+    <option>Class 6</option>
+    <option>Class 7</option>
+    <option>Class 8</option>
+    <option>Class 9</option>
+    <option>Class 10</option>
+    <option>Class 11</option>
+    <option>Class 12</option>
     <option>Other</option>
   </select>
 
@@ -168,6 +195,7 @@ select{
   <button class="secondary" onclick="newChat()">＋ New chat</button>
 </aside>
 
+<!-- MAIN CHAT -->
 <main class="main">
   <header class="topbar">
     <h2 id="currentTitle">HomeworkAI Tutor</h2>
@@ -177,30 +205,48 @@ select{
   <section class="chat" id="chat">
     <div class="welcome" id="welcome">
       <h1>What shall we <span class="gradient">learn today?</span></h1>
-      <p>Your personal AI study partner. Ask questions, understand difficult concepts, practise problems and prepare for your weekly tests.</p>
+      <p>
+        Your personal AI study partner. Ask questions,
+        understand difficult concepts, practise problems
+        and prepare for your weekly tests.
+      </p>
     </div>
+    <div id="typing">HomeworkAI is thinking...</div>
   </section>
 
   <div class="composer-wrap">
     <div id="breakBanner">☕ Break time! Take a five-minute rest.</div>
+
     <div class="composer">
-      <button class="action" id="micButton" title="Speak your question" onclick="startVoice()">🎙️</button>
-      <input id="messageInput" placeholder="Ask anything about your homework..." autocomplete="off">
-      <button class="action" onclick="speakLast()">🔊</button>
-      <button class="action send" onclick="sendMessage()">Send ➤</button>
+      <button class="action" id="micButton"
+        title="Speak your question" onclick="startVoice()">🎙️</button>
+
+      <input id="messageInput"
+        placeholder="Ask anything about your homework..."
+        autocomplete="off">
+
+      <button class="action" onclick="stopAudio()" title="Stop voice">⏹</button>
+
+      <button class="action send" id="sendButton"
+        onclick="sendMessage()">Send ➤</button>
     </div>
-    <div class="hint">HomeworkAI helps you understand. Keep asking questions!</div>
+
+    <div class="hint">
+      Learn at your own pace. Ask follow-up questions whenever you need.
+    </div>
   </div>
 </main>
 
+<!-- RIGHT SIDEBAR -->
 <aside class="rightbar">
   <div class="section-title">Study session</div>
+
   <div class="timer-card">
     <div class="timer-label" id="timerLabel">Current subject</div>
     <div class="timer" id="timer">10:00</div>
     <div class="progress"><div id="progress"></div></div>
     <div class="small" id="timerDescription">Your study session is ready.</div>
-    <button class="primary" id="timerButton" onclick="startTimer()">Start session</button>
+    <button class="primary" id="timerButton" onclick="toggleTimer()">Start session</button>
     <button class="secondary" onclick="resetTimer()">Reset timer</button>
   </div>
 
@@ -213,14 +259,23 @@ select{
   <div class="section-title">Weekly test</div>
   <div class="test-card">
     <div style="font-weight:700;margin-bottom:7px">📝 Test your learning</div>
-    <p class="small">Practise questions based on the topics you have studied.</p>
+    <p class="small">
+      Practise questions based on the topics you have studied.
+    </p>
     <button class="primary" onclick="startWeeklyTest()">Start weekly test</button>
   </div>
 </aside>
 </div>
 
 <script>
-const subjects = ["Mathematics","English","Science","Urdu","Islamiat"];
+const subjects = [
+  "Mathematics",
+  "English",
+  "Science",
+  "Urdu",
+  "Islamiat"
+];
+
 let currentSubject = 0;
 let remaining = 600;
 let timerInterval = null;
@@ -231,73 +286,105 @@ let completed = [];
 let historyItems = [];
 let messages = [];
 let lastAssistantMessage = "";
+let activeAudio = null;
 
 const $ = id => document.getElementById(id);
 
+// SUBJECTS
 function renderSubjects(){
   $("subjects").innerHTML = subjects.map((s,i)=>{
-    let status = completed.includes(i) ? "DONE" : i===currentSubject ? "LIVE" : "UPCOMING";
-    let cls = completed.includes(i) ? "done" : i===currentSubject ? "live" : "";
-    return `<button class="subject ${i===currentSubject?'active':''}" onclick="selectSubject(${i})">
-      <span>${s}</span><span class="status ${cls}">${status}</span>
-    </button>`;
+    const status = completed.includes(i)
+      ? "DONE"
+      : i===currentSubject ? "LIVE" : "UPCOMING";
+
+    const cls = completed.includes(i)
+      ? "done"
+      : i===currentSubject ? "live" : "";
+
+    return `
+      <button class="subject ${i===currentSubject?'active':''}"
+        onclick="selectSubject(${i})">
+        <span>${s}</span>
+        <span class="status ${cls}">${status}</span>
+      </button>`;
   }).join("");
+
   $("currentTitle").textContent = subjects[currentSubject];
-  $("nextSubject").textContent = subjects[(currentSubject+1)%subjects.length];
+  $("nextSubject").textContent =
+    subjects[(currentSubject+1)%subjects.length];
 }
 
 function selectSubject(i){
-  currentSubject=i;
-  breakMode=false;
-  remaining=600;
-  breakRemaining=300;
-  stopTimer();
-  $("breakBanner").style.display="none";
-  updateTimer();
+  currentSubject = i;
+  resetTimer();
   renderSubjects();
 }
 
+// TIMER
 function updateTimer(){
-  let value = breakMode ? breakRemaining : remaining;
-  let mins = Math.floor(value/60);
-  let secs = value%60;
-  $("timer").textContent = `${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`;
-  $("timerLabel").textContent = breakMode ? "Break time" : "Current subject";
-  $("timerDescription").textContent = breakMode
-    ? "Rest for a few minutes before your next subject."
-    : `Studying ${subjects[currentSubject]}`;
-  $("progress").style.width = (breakMode
-    ? (300-breakRemaining)/300*100
-    : (600-remaining)/600*100) + "%";
-  $("timerButton").textContent = running ? "Pause session" : "Start session";
+  const value = breakMode ? breakRemaining : remaining;
+  const mins = Math.floor(value/60);
+  const secs = value%60;
+
+  $("timer").textContent =
+    `${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`;
+
+  $("timerLabel").textContent =
+    breakMode ? "Break time" : "Current subject";
+
+  $("timerDescription").textContent =
+    breakMode
+      ? "Rest before your next subject."
+      : `Studying ${subjects[currentSubject]}`;
+
+  $("progress").style.width =
+    (breakMode
+      ? (300-breakRemaining)/300*100
+      : (600-remaining)/600*100) + "%";
+
+  $("timerButton").textContent =
+    running ? "Pause session" :
+    breakMode ? "Start break" : "Start session";
 }
 
-function startTimer(){
-  if(running){stopTimer();return}
-  running=true;
+function toggleTimer(){
+  if(running){
+    stopTimer();
+    return;
+  }
+
+  running = true;
   updateTimer();
-  timerInterval=setInterval(()=>{
+
+  timerInterval = setInterval(()=>{
     if(breakMode){
       breakRemaining--;
+
       if(breakRemaining<=0){
         stopTimer();
         breakMode=false;
         remaining=600;
         $("breakBanner").style.display="none";
-        alert("Break finished! Ready for your next subject.");
+        alert("Your break is finished! Ready for your next subject.");
       }
     }else{
       remaining--;
+
       if(remaining<=0){
         completed.push(currentSubject);
         stopTimer();
+
         breakMode=true;
         breakRemaining=300;
+
         $("breakBanner").style.display="block";
-        alert("Great work! Your 10-minute session is complete. Time for a five-minute break.");
+
+        alert("Excellent work! Your 10-minute session is complete. Enjoy your five-minute break.");
+
         renderSubjects();
       }
     }
+
     updateTimer();
   },1000);
 }
@@ -318,27 +405,61 @@ function resetTimer(){
   updateTimer();
 }
 
+// CHAT
 function addMessage(role,text){
   $("welcome")?.remove();
+
   const item=document.createElement("div");
   item.className="message "+(role==="user"?"user":"assistant");
+
   const avatar=document.createElement("div");
   avatar.className="avatar";
   avatar.textContent=role==="user"?"🙂":"✦";
+
   const content=document.createElement("div");
   content.className="message-content";
   content.textContent=text;
+
   item.append(avatar,content);
-  $("chat").appendChild(item);
+
+  if(role==="assistant"){
+    const tools=document.createElement("div");
+    tools.className="message-tools";
+
+    const voiceButton=document.createElement("button");
+    voiceButton.className="mini-btn";
+    voiceButton.textContent="🔊 Listen";
+    voiceButton.onclick=()=>speakText(text,tools);
+
+    const copyButton=document.createElement("button");
+    copyButton.className="mini-btn";
+    copyButton.textContent="Copy";
+    copyButton.onclick=async()=>{
+      try{
+        await navigator.clipboard.writeText(text);
+        copyButton.textContent="Copied!";
+      }catch{
+        copyButton.textContent="Copy unavailable";
+      }
+    };
+
+    tools.append(voiceButton,copyButton);
+    content.appendChild(tools);
+  }
+
+  $("chat").insertBefore(item,$("typing"));
   $("chat").scrollTop=$("chat").scrollHeight;
 }
 
+// SEND TO GPT-4.1 THROUGH VERCEL
 async function sendMessage(customMessage=null){
   const input=$("messageInput");
   const message=(customMessage||input.value).trim();
+
   if(!message)return;
 
   const className=$("classSelect").value;
+
   if(!className){
     alert("Please select your class first.");
     return;
@@ -346,11 +467,14 @@ async function sendMessage(customMessage=null){
 
   input.value="";
   addMessage("user",message);
-  messages.push({role:"user",content:message});
 
-  const sendButton=document.querySelector(".send");
-  sendButton.disabled=true;
-  sendButton.textContent="...";
+  messages.push({
+    role:"user",
+    content:message
+  });
+
+  $("sendButton").disabled=true;
+  $("typing").style.display="block";
 
   try{
     const response=await fetch("/api/chat",{
@@ -365,94 +489,188 @@ async function sendMessage(customMessage=null){
     });
 
     const data=await response.json();
-    if(!response.ok)throw new Error(data.error||"The tutor could not respond.");
 
-    const reply=data.reply||data.message||"I couldn't understand that response. Please try again.";
+    if(!response.ok){
+      throw new Error(data.error||"AI connection failed");
+    }
+
+    const reply=data.reply||data.message;
+
+    if(!reply)throw new Error("Empty AI response");
+
     addMessage("assistant",reply);
-    messages.push({role:"assistant",content:reply});
+
+    messages.push({
+      role:"assistant",
+      content:reply
+    });
+
     lastAssistantMessage=reply;
     saveHistory(message);
+
   }catch(error){
-    addMessage("assistant","I couldn't connect to your teacher right now. Please check your Vercel API setup and try again.");
     console.error(error);
+    addMessage(
+      "assistant",
+      "I couldn't connect to your teacher right now. Please check your Vercel API setup and try again."
+    );
   }finally{
-    sendButton.disabled=false;
-    sendButton.textContent="Send ➤";
+    $("typing").style.display="none";
+    $("sendButton").disabled=false;
   }
 }
 
 $("messageInput").addEventListener("keydown",e=>{
-  if(e.key==="Enter")sendMessage();
+  if(e.key==="Enter"&&!e.shiftKey){
+    e.preventDefault();
+    sendMessage();
+  }
 });
 
+// CHAT HISTORY
 function saveHistory(message){
   historyItems.unshift(message);
-  historyItems=historyItems.slice(0,8);
-  $("history").innerHTML=historyItems.map((item,i)=>{
+  historyItems=historyItems.slice(0,12);
+
+  $("history").innerHTML="";
+
+  historyItems.forEach(item=>{
     const div=document.createElement("div");
     div.className="history-item";
     div.textContent=item;
     div.title=item;
-    div.onclick=()=>newChat();
-    return div.outerHTML;
-  }).join("");
+    div.onclick=()=>{
+      $("messageInput").value=item;
+      $("messageInput").focus();
+    };
+    $("history").appendChild(div);
+  });
 }
 
 function newChat(){
   messages=[];
-  $("chat").innerHTML=`<div class="welcome" id="welcome">
-    <h1>What shall we <span class="gradient">learn today?</span></h1>
-    <p>Your personal AI study partner. Ask questions and understand difficult concepts.</p>
-  </div>`;
+  lastAssistantMessage="";
+  stopAudio();
+
+  $("chat").innerHTML=`
+    <div class="welcome" id="welcome">
+      <h1>What shall we <span class="gradient">learn today?</span></h1>
+      <p>Your personal AI study partner. Ask questions and understand difficult concepts.</p>
+    </div>
+    <div id="typing">HomeworkAI is thinking...</div>
+  `;
 }
 
+// WEEKLY TEST
 function startWeeklyTest(){
-  sendMessage("Please create a weekly test based on the topics I have studied. Ask me one question at a time, wait for my answer, mark it, explain the answer, and keep my score. Start with question 1.");
+  sendMessage(
+    "Create a weekly test based on the topics I have studied. Ask me one question at a time, wait for my answer, mark it, explain the answer, and keep my score. Start with question 1. If you do not know my previous topics, ask me which topics I studied."
+  );
 }
 
+// MICROPHONE INPUT
 function startVoice(){
-  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
   if(!SpeechRecognition){
-    alert("Voice input is not supported in this browser. Try a supported browser.");
+    alert("Voice input is not supported in this browser.");
     return;
   }
+
   const recognition=new SpeechRecognition();
   recognition.lang="en-US";
   recognition.interimResults=false;
-  recognition.onstart=()=>{$("micButton").textContent="🔴"};
-  recognition.onend=()=>{$("micButton").textContent="🎙️"};
+
+  recognition.onstart=()=>{
+    $("micButton").textContent="🔴";
+  };
+
+  recognition.onend=()=>{
+    $("micButton").textContent="🎙️";
+  };
+
   recognition.onresult=e=>{
     $("messageInput").value=e.results[0][0].transcript;
     sendMessage();
   };
-  recognition.onerror=()=>alert("Microphone unavailable. Check your browser microphone permission.");
+
+  recognition.onerror=()=>{
+    alert("Microphone unavailable. Check browser permissions.");
+  };
+
   recognition.start();
 }
 
-function speakLast(){
-  if(!lastAssistantMessage){
-    alert("Your teacher has not replied yet.");
-    return;
+// KOKORO TEXT TO SPEECH THROUGH VERCEL
+async function speakText(text,container){
+  stopAudio();
+
+  const button=container.querySelector("button");
+  if(button)button.textContent="Generating voice...";
+
+  try{
+    const response=await fetch("/api/tts",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({text})
+    });
+
+    const data=await response.json();
+
+    if(!response.ok){
+      throw new Error(data.error||"Voice generation failed");
+    }
+
+    if(!data.audioUrl){
+      throw new Error("No audio URL returned");
+    }
+
+    const player=document.createElement("audio");
+    player.controls=true;
+    player.className="audio-player";
+    player.src=data.audioUrl;
+
+    container.appendChild(player);
+    activeAudio=player;
+
+    await player.play();
+
+    if(button)button.textContent="🔊 Listen";
+
+  }catch(error){
+    console.error(error);
+    if(button)button.textContent="🔊 Listen";
+    alert("Couldn't generate the voice. Please try again.");
   }
-  if(!("speechSynthesis" in window)){
-    alert("Spoken replies are not supported in this browser.");
-    return;
+}
+
+function stopAudio(){
+  if(activeAudio){
+    activeAudio.pause();
+    activeAudio.currentTime=0;
+    activeAudio=null;
   }
-  speechSynthesis.cancel();
-  const utterance=new SpeechSynthesisUtterance(lastAssistantMessage);
-  utterance.rate=1;
-  speechSynthesis.speak(utterance);
+}
+
+// INITIALIZE
+const savedClass=localStorage.getItem("homeworkAIClass");
+
+if(savedClass){
+  $("classSelect").value=savedClass;
 }
 
 $("classSelect").addEventListener("change",()=>{
-  localStorage.setItem("homeworkAIClass",$("classSelect").value);
+  localStorage.setItem(
+    "homeworkAIClass",
+    $("classSelect").value
+  );
 });
-
-const savedClass=localStorage.getItem("homeworkAIClass");
-if(savedClass)$("classSelect").value=savedClass;
 
 renderSubjects();
 updateTimer();
 </script>
+
 </body>
 </html>
