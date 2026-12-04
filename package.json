@@ -1,0 +1,16 @@
+{
+  "name": "homework-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An AI-powered homework helper and study partner",
+  "scripts": {
+    "dev": "vercel dev",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "openai": "^4.77.0"
+  },
+  "devDependencies": {
+    "vercel": "^39.1.2"
+  }
+}
